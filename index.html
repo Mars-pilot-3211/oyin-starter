@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>O'yin</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="src/ui/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="zone"></div>
+  <div id="stick"><div id="knob"></div></div>
+
+  <header id="hud" hidden>
+    <div><span id="hearts"></span></div>
+    <div id="stars"></div>
+    <div id="time"></div>
+    <div id="score"></div>
+    <button id="mute" type="button" aria-label="Ovoz">🔊</button>
+    <button id="pause" type="button" aria-label="Pauza">⏸</button>
+  </header>
+  <button id="dash" type="button" hidden>⚡</button>
+
+  <main id="menu">
+    <h1 id="title"></h1>
+    <p id="text">Yuklanyapti...</p>
+    <p id="best"></p>
+    <button id="go" type="button" hidden></button>
+    <p id="help"></p>
+  </main>
+  <script>
+    // O'yin ochilmasa, sababini ekranga yozadi
+    (function () {
+      function say(text) {
+        if (!document.getElementById("title").textContent) document.getElementById("text").textContent = text;
+      }
+      if (location.protocol === "file:") return say("Faylni ikki marta bosib ochma. Terminalda yoz: node serve.mjs");
+      var text = "O'yin ochilmadi. Sahifani yangila. Yordam bermasa, brauzerni yangila yoki konsoldagi qizil xatoni agentga yubor.";
+      addEventListener("error", function () { say(text); }, true);
+      setTimeout(function () { say(text); }, 15000);
+    })();
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
